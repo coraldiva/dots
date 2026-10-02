@@ -39,5 +39,5 @@ fi
 # ~/.zsh/prompt.zsh
 
 
-# 设置 Docker 客户端连接的 socket 路径
+# Set rootless Docker socket path
 export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/docker.sock
