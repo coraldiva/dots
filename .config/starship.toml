@@ -1,43 +1,66 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = false
+continuation_prompt = "[▸▹ ](dimmed white)"
 
-format = """
+format = """$cmd_duration\
+$localip\
+$jobs\
+$sudo\
 $username\
-$hostname\
 $directory\
-$git_branch\
 $git_state\
+$git_branch\
 $git_status\
-$cmd_duration\
-$line_break\
-$python\
 $character"""
 
 
-palette = "phosphor"
-[palettes.phosphor]
-pink = "#f5bde6"
-
-# [character]
-# success_symbol = "[❯](aws)"
-# error_symbol = "[❯](red)[❯](red)[❯](red)"
-# vicmd_symbol = "[❮](cyan)"
 
 [character]
-success_symbol = "[](bold pink)"
-error_symbol = "[](bold red)"
-vicmd_symbol = "[❯](bold green)"
+format = "$symbol "
+success_symbol = "[◎](bold italic bright-yellow)"
+error_symbol = "[○](italic purple)"
+vimcmd_symbol = "[■](italic dimmed green)"
+vimcmd_replace_one_symbol = "◌"
+vimcmd_replace_symbol = "□"
+vimcmd_visual_symbol = "▼"
+
+[sudo]
+format = "[$symbol]($style)"
+style = "bold italic bright-purple"
+symbol = "⋈┈"
+disabled = false
+
+[username]
+style_user = "bright-yellow bold italic"
+style_root = "purple bold italic"
+format = "[⭘ $user]($style) "
+disabled = false
+show_always = false
 
 [directory]
-style = "blue"
+style = "italic blue"
+
+
+[cmd_duration]
+format = "[◄ $duration ](italic white)"
+
+[jobs]
+format = "[$symbol$number]($style) "
+style = "white"
+symbol = "[▶](blue italic)"
+
+[localip]
+ssh_only = true
+format = " ◯[$localipv4](bold magenta)"
+disabled = false
 
 [git_branch]
 format = "[$branch]($style)"
 style = "bright-black"
 
 [git_status]
-format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](bright-black) ($ahead_behind$stashed)]($style)"
+format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style)"
 style = "cyan"
 conflicted = ""
 untracked = ""
@@ -50,19 +73,3 @@ stashed = "≡"
 [git_state]
 format = '\([$state( $progress_current/$progress_total)]($style)\) '
 style = "bright-black"
-
-[cmd_duration]
-format = "[$duration]($style) "
-style = "yellow"
-
-[python]
-format = "[$virtualenv]($style) "
-style = "bright-black"
-detect_extensions = []
-detect_files = []
-
-
-[line_break]
-disabled = true
-
-

@@ -14,6 +14,7 @@ esac
 
 # starship
 # Cache Starship initialization
+# eval "$(starship init zsh)"
 if command -v starship >/dev/null 2>&1; then
     STARSHIP_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/starship/init.zsh"
     if [[ ! -f "$STARSHIP_CACHE" ]] || [[ $(command -v starship) -nt "$STARSHIP_CACHE" ]]; then
@@ -37,3 +38,6 @@ if command -v zoxide >/dev/null 2>&1; then
 fi
 # ~/.zsh/prompt.zsh
 
+
+# 设置 Docker 客户端连接的 socket 路径
+export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/docker.sock

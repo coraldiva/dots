@@ -97,3 +97,6 @@ zstyle ':completion:*' keep-prefix true
 
 zstyle -e ':completion:*:(ssh|scp|sftp|rsh|rsync):hosts' hosts 'reply=(${=${${(f)"$(cat {/etc/ssh_,~/.ssh/known_}hosts(|2)(N) /dev/null)"}%%[# ]*}//,/ })'
 
+# Optimize Git completion: Only complete the tracked files, avoiding scanning all files in the home directory
+__git_files () { _wanted files expl 'local files' _files }
+
