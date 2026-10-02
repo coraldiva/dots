@@ -17,8 +17,7 @@ $character"""
 
 palette = "phosphor"
 [palettes.phosphor]
-# pink = "#f5bde6"
-pink = "#cc928e"
+pink = "#f5bde6"
 
 # [character]
 # success_symbol = "[❯](aws)"
