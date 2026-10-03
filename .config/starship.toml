@@ -12,6 +12,7 @@ $directory\
 $git_state\
 $git_branch\
 $git_status\
+$docker_context\
 $character"""
 
 
@@ -69,7 +70,12 @@ staged = ""
 renamed = ""
 deleted = ""
 stashed = "≡"
+use_git_executable = true
 
 [git_state]
 format = '\([$state( $progress_current/$progress_total)]($style)\) '
 style = "bright-black"
+
+
+[docker_context]
+format = 'via [🐋 $context](blue bold)'
