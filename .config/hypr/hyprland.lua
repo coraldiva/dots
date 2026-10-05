@@ -122,7 +122,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 5,
+        rounding       = 9,
         rounding_power = 2,
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
@@ -148,11 +148,11 @@ hl.config({
         dim_special = 0.2,
 
         blur = {
-            enabled   = true,
+            enabled   = false,
             size      = 3,
             passes    = 4,
-            ignore_opacity = true,
-            xray = true
+            -- ignore_opacity = true,
+            -- xray = true
         },
     },
 
@@ -843,16 +843,18 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	match     = { class = "com.gabm.satty" },
-    float     = true,
-    animation = "popin",
-    -- Explicit specification: Place it at the bottom right corner of the screen, leaving a 20px margin.
-    move      = { "monitor_w - window_w - 20", "monitor_h - window_h - 20" },
-    -- move      = { "cursor_x-(window_w*0.5)", "cursor_y-(window_h*0.5)" },
-    -- Follow the mouse, Use the min() expression to limit the window within the screen range.
-    -- move      = { "min(cursor_x, monitor_w-window_w)", "min(cursor_y, monitor_h-window_h)" },
-    size      = { "400", "400" },
-	opacity   = "1.0 override 1.0 override 1 override",
+	match = { class = "kitty" },
+	no_blur = true,
+	opacity = "1.0 override 1.0 override 1 override",
+})
+
+hl.layer_rule({
+	match      = { namespace = "quickshell" },
+	blur       = true,
+    -- dim_around =  false,
+    ignore_alpha = 0.5,
+    -- xray       = true,
+    -- animation = "popin",
 })
 
 hl.window_rule({
@@ -863,17 +865,36 @@ hl.window_rule({
 	opacity   = "1.0 override 1.0 override 1 override",
 })
 
+
 --
 -- hl.layer_rule({
 --     match        = { namespace = "rofi" },
 --     no_anim      = true,
 -- })
 --
-
-hl.layer_rule({
-    match        = { namespace = "notifications" },
-    animation    = "popin",
-  -- ignore_alpha = 0.1,
-})
+-- hl.window_rule({
+-- 	match     = { class = "com.gabm.satty" },
+--     float     = true,
+--     animation = "popin",
+--     -- Explicit specification: Place it at the bottom right corner of the screen, leaving a 20px margin.
+--     move      = { "monitor_w - window_w - 20", "monitor_h - window_h - 20" },
+--     -- move      = { "cursor_x-(window_w*0.5)", "cursor_y-(window_h*0.5)" },
+--     -- Follow the mouse, Use the min() expression to limit the window within the screen range.
+--     -- move      = { "min(cursor_x, monitor_w-window_w)", "min(cursor_y, monitor_h-window_h)" },
+--     size      = { "400", "400" },
+-- 	opacity   = "1.0 override 1.0 override 1 override",
+-- })
+--
+-- hl.layer_rule({
+--     match        = { namespace = "rofi" },
+--     no_anim      = true,
+-- })
+--
+--
+-- hl.layer_rule({
+--     match        = { namespace = "notifications" },
+--     animation    = "popin",
+--   -- ignore_alpha = 0.1,
+-- })
 
 

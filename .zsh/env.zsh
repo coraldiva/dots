@@ -12,6 +12,9 @@ case ":$PATH:" in
 esac
 # pnpm end
 
+# to run zed
+export PATH=$HOME/.local/bin:$PATH
+
 # starship
 # Cache Starship initialization
 # eval "$(starship init zsh)"

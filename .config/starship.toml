@@ -9,12 +9,12 @@ $jobs\
 $sudo\
 $username\
 $directory\
-$git_state\
-$git_branch\
-$git_status\
-$docker_context\
 $character"""
 
+right_format = """
+$git_state\
+$git_branch\
+$git_status"""
 
 
 [character]
@@ -77,5 +77,5 @@ format = '\([$state( $progress_current/$progress_total)]($style)\) '
 style = "bright-black"
 
 
-[docker_context]
-format = 'via [🐋 $context](blue bold)'
+# [docker_context]
+# format = '[🐋 $context](blue bold)'

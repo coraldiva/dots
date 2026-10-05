@@ -12,8 +12,8 @@ setopt HIST_IGNORE_SPACE    # Ignore commands starting with a space
 setopt HIST_REDUCE_BLANKS   # Remove blank lines from the history
 
 
-alias ls='ls --color=auto'
-# alias ls='eza'
+# alias ls='ls --color=auto'
+alias ls='eza'
 alias la='eza -la'
 alias grep='grep --color=auto'
 alias dot='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
