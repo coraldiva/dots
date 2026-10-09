@@ -4,22 +4,37 @@
 -- Options
 ----------------------------------------------------------------------
 local o = vim.o
-
+-- Show absolute line number on the cursor line
 o.number = true
+-- Show line numbers relative to the cursor position
 o.relativenumber = true
+-- Ignore case when searching
 o.ignorecase = true
+-- Override 'ignorecase' if the search pattern contains uppercase letters
 o.smartcase = true
+-- Highlight the screen line of the cursor
 o.cursorline = true
+-- Keep at least 10 lines visible above and below the cursor
 o.scrolloff = 10
+-- Show invisible characters such as tabs and trailing spaces
 o.list = true
+-- Enable 24-bit RGB colors in the terminal
 o.termguicolors = true
+-- Ask for confirmation instead of failing on unsaved changes
 o.confirm = true
-o.tabstop = 4
-o.shiftwidth = 4
-o.softtabstop = 4
+-- Number of spaces a tab character is displayed as
+o.tabstop = 2
+-- Number of spaces used for each step of (auto)indent
+o.shiftwidth = 2
+-- Number of spaces inserted when pressing Tab in insert mode
+o.softtabstop = 2
+-- Use spaces instead of tabs when indenting
 o.expandtab = true
+-- Copy the indentation of the previous line when starting a new line
 o.smartindent = true
+-- Copy the indentation of the previous line (base behavior for autoindent)
 o.autoindent = true
+-- Wrap long lines at word boundaries instead of mid-word
 o.linebreak = true
 
 ----------------------------------------------------------------------
@@ -98,5 +113,3 @@ vim.api.nvim_create_user_command('FixWeirdChars', function()
   end
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
 end, {})
-
-

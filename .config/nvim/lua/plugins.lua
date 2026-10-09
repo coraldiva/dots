@@ -9,6 +9,8 @@ vim.pack.add({
   -- LSP
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/mason-org/mason.nvim',
+  --fomat code
+  'git@github.com:stevearc/conform.nvim.git',
   -- Fuzzy finder
   'https://github.com/ibhagwan/fzf-lua',
   -- Statusline and icons
@@ -17,7 +19,7 @@ vim.pack.add({
   -- Surround editing
   { src = 'https://github.com/kylechui/nvim-surround', version = vim.version.range('4.x') },
   -- Colorschemes
-  { src = 'https://github.com/catppuccin/nvim', name = 'catppuccin' },
+  { src = 'https://github.com/catppuccin/nvim',        name = 'catppuccin' },
   'https://github.com/rebelot/kanagawa.nvim',
   -- Color highlighter
   'https://github.com/catgoose/nvim-colorizer.lua',
@@ -50,15 +52,48 @@ require('colorizer').setup({
     },
   },
 })
+
+
+----------------------------------------------------------------------
+-- conform: format code
+----------------------------------------------------------------------
+require("conform").setup({
+  formatters_by_ft = {
+    c = { "clang_format" },
+  },
+  formatters = {
+    clang_format = {
+      prepend_args = { "--style=LLVM" },
+    },
+  },
+  format_on_save = {
+    timeout_ms = 500,
+    lsp_format = "fallback",
+  },
+})
+
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = "*",
+  callback = function(args)
+    require("conform").format({ bufnr = args.buf })
+  end,
+})
+
+--In Normal mode, press <leader>f to format the current file.
+vim.keymap.set("n", "<leader>f", function()
+  require("conform").format({ async = true })
+end, { desc = "Format buffer" })
+
+
 ----------------------------------------------------------------------
 -- Treesitter
 ----------------------------------------------------------------------
 require('nvim-treesitter').install({
-  'qmljs', 'c', 'rust', 'lua', 'systemverilog', 'bash', 'zsh', 'make',
+  'c', 'make', 'lua', 'bash', 'zsh', 'go',
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = { 'qml', 'lua', 'vim', 'rust', 'c', 'systemverilog', 'make', 'sh', 'zsh' },
+  pattern = { 'c', 'make', 'lua', 'bash', 'zsh', 'go', },
   callback = function()
     pcall(vim.treesitter.start)
   end,
@@ -68,7 +103,7 @@ vim.api.nvim_create_autocmd('FileType', {
 vim.api.nvim_create_autocmd('PackChanged', {
   callback = function(ev)
     if ev.data.spec.name == 'nvim-treesitter'
-      and (ev.data.kind == 'install' or ev.data.kind == 'update') then
+        and (ev.data.kind == 'install' or ev.data.kind == 'update') then
       local ok, err = pcall(vim.cmd, 'TSUpdate')
       if not ok then
         vim.notify('TSUpdate failed: ' .. err, vim.log.levels.WARN)
@@ -82,7 +117,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 ----------------------------------------------------------------------
 vim.pack.del(
   vim.iter(vim.pack.get())
-    :filter(function(x) return not x.active end)
-    :map(function(x) return x.spec.name end)
-    :totable()
+  :filter(function(x) return not x.active end)
+  :map(function(x) return x.spec.name end)
+  :totable()
 )

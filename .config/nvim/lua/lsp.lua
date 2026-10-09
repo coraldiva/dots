@@ -85,12 +85,12 @@ vim.lsp.config('verible', {
 })
 
 --bash-language-server
-vim.lsp.config('bashls', {
-  cmd = { 'bash-language-server', 'start' },
-  filetypes = { 'sh', 'zsh' },
-  root_markers = { '.git' },
-})
-
+-- vim.lsp.config('bashls', {
+--   cmd = { 'bash-language-server', 'start' },
+--   filetypes = { 'sh', 'zsh' },
+--   root_markers = { '.git' },
+-- })
+--
 
 -- Enable
 vim.lsp.enable({
@@ -98,7 +98,6 @@ vim.lsp.enable({
   'lua_ls',
   'qmlls',
   'verible',
-  'bashls',
 })
 
 -- LSP keymaps
