@@ -1,19 +1,21 @@
 # ~/.zsh/env.zsh
 
-# export PATH=$PATH:/home/haruka/Project/EDA/questa_fse/bin
-# export SALT_LICENSE_SERVER="$SALT_LICENSE_SERVER;/home/haruka/.altera.quartus/questa_lic.dat"
-# export PATH=$PATH:/home/haruka/.local/share/nvim/mason/packages/verible/verible-v0.0-4053-g89d4d98a/bin
-
 # pnpm
-export PNPM_HOME='/home/yuki/.local/share/pnpm'
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
 
-# to run zed
-export PATH=$HOME/.local/bin:$PATH
+#to run bin command
+#This must come after "pnpm"
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
+
 
 # starship
 # Cache Starship initialization
@@ -39,7 +41,6 @@ if command -v zoxide >/dev/null 2>&1; then
     fi
     source "$ZOXIDE_CACHE"
 fi
-# ~/.zsh/prompt.zsh
 
 
 # Set rootless Docker socket path

@@ -19,6 +19,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
+  hl.exec_cmd("dbus-update-activation-environment --systemd --all")
 end)
 
 -- Environment for the session.
@@ -299,10 +300,13 @@ hl.bind("SUPER + SHIFT + V", hl.dsp.window.cycle_next({ floating = true }))
 
 hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind("SUPER + F", function()
-  local layouts     = { "scrolling", "monocle" }
+  local layouts   = { "scrolling", "monocle" }
+  local workspace = hl.get_active_workspace()
+  if hl.get_active_special_workspace() then
+    workspace = hl.get_active_special_workspace()
+  end
 
-  local workspace   = hl.get_active_workspace()
-  local next_layout = "monocle"
+  local next_layout = "scrolling"
 
   if not workspace then
     return
@@ -311,12 +315,16 @@ hl.bind("SUPER + F", function()
   for i = 1, #layouts do
     if layouts[i] == workspace.tiled_layout then
       local next_layout_idx = (i % #layouts) + 1
-      next_layout           = layouts[next_layout_idx]
+      next_layout = layouts[next_layout_idx]
       break
     end
   end
 
-  hl.workspace_rule({ workspace = workspace.name, layout = next_layout })
+  if workspace.special then
+    hl.workspace_rule({ workspace = tostring(workspace.name), layout = next_layout })
+  else
+    hl.workspace_rule({ workspace = "name:" .. tostring(workspace.name), layout = next_layout })
+  end
 end)
 
 hl.bind("SUPER + O", function()
