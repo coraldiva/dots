@@ -12,6 +12,7 @@ $directory\
 $character"""
 
 right_format = """
+$python\
 $git_state\
 $git_branch\
 $git_status"""
@@ -76,6 +77,11 @@ use_git_executable = true
 format = '\([$state( $progress_current/$progress_total)]($style)\) '
 style = "bright-black"
 
+[python]
+format = " [py](italic) [${symbol}]($style)"
+symbol = "[⌉](bold bright-blue)⌊ "
+version_format = "${raw}"
+style = "bold bright-yellow"
 
 # [docker_context]
 # format = '[🐋 $context](blue bold)'

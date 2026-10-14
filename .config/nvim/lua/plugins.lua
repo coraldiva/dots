@@ -33,12 +33,30 @@ vim.pack.add({
 vim.cmd('colorscheme kanagawa')
 -- vim.cmd.colorscheme "catppuccin-macchiato"
 
-require('fzf-lua').setup({ fzf_colors = true })
 require('mason').setup()
 require('lualine').setup({
   -- options = { theme = 'horizon' },
 })
 
+
+----------------------------------------------------------------------
+--  fzf-lua
+----------------------------------------------------------------------
+require('fzf-lua').setup({ fzf_colors = true })
+local map = vim.keymap.set
+-- Fuzzy finder
+map('n', '<leader>fb', function() require('fzf-lua').buffers() end, { desc = 'Buffers' })
+map('n', '<leader>ff', function() require('fzf-lua').files() end, { desc = 'Find Files (Root Dir)' })
+map('n', '<leader>fg', function() require('fzf-lua').live_grep() end, { desc = 'Find Files (git-files)' })
+map('n', '<leader>fr', function() require('fzf-lua').oldfiles() end, { desc = 'Recent' })
+map('n', '<leader>fn', '<cmd>enew<cr>', { desc = 'New File' })
+
+
+
+
+----------------------------------------------------------------------
+-- colorizer
+----------------------------------------------------------------------
 require('colorizer').setup({
   filetypes = { '*' },
   options = {
@@ -63,7 +81,7 @@ require("conform").setup({
   },
   formatters = {
     clang_format = {
-      prepend_args = { "--style=LLVM" },
+      prepend_args = { "--style=Google" },
     },
   },
   format_on_save = {
@@ -80,8 +98,11 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 })
 
 --In Normal mode, press <leader>f to format the current file.
-vim.keymap.set("n", "<leader>f", function()
-  require("conform").format({ async = true })
+vim.keymap.set({ "n", "v" }, "<leader>cf", function()
+  require("conform").format({
+    async = true, -- Enable asynchronous mode, without blocking the editor
+    lsp_fallback = true,
+  })
 end, { desc = "Format buffer" })
 
 

@@ -69,12 +69,6 @@ map('n', '<A-l>', '<C-w>l')
 map('n', 'j', 'gj', { silent = true })
 map('n', 'k', 'gk', { silent = true })
 
--- Fuzzy finder
-map('n', '<leader>fb', function() require('fzf-lua').buffers() end, { desc = 'Buffers' })
-map('n', '<leader>ff', function() require('fzf-lua').files() end, { desc = 'Find Files (Root Dir)' })
-map('n', '<leader>fg', function() require('fzf-lua').live_grep() end, { desc = 'Find Files (git-files)' })
-map('n', '<leader>fr', function() require('fzf-lua').oldfiles() end, { desc = 'Recent' })
-map('n', '<leader>fn', '<cmd>enew<cr>', { desc = 'New File' })
 
 ----------------------------------------------------------------------
 -- Autocmds & user commands
