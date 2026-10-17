@@ -1,5 +1,5 @@
 -- ~/.config/nvim/lua/options.lua
---
+
 ----------------------------------------------------------------------
 -- Options
 ----------------------------------------------------------------------
@@ -52,23 +52,39 @@ vim.filetype.add({
 ----------------------------------------------------------------------
 -- Keymaps
 ----------------------------------------------------------------------
-local map = vim.keymap.set
 
 -- Terminal / window navigation
-map('t', '<Esc>', '<C-\\><C-n>')
-map({ 't', 'i' }, '<A-h>', '<C-\\><C-n><C-w>h')
-map({ 't', 'i' }, '<A-j>', '<C-\\><C-n><C-w>j')
-map({ 't', 'i' }, '<A-k>', '<C-\\><C-n><C-w>k')
-map({ 't', 'i' }, '<A-l>', '<C-\\><C-n><C-w>l')
-map('n', '<A-h>', '<C-w>h')
-map('n', '<A-j>', '<C-w>j')
-map('n', '<A-k>', '<C-w>k')
-map('n', '<A-l>', '<C-w>l')
-
+vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
+vim.keymap.set({ 't', 'i' }, '<A-h>', '<C-\\><C-n><C-w>h')
+vim.keymap.set({ 't', 'i' }, '<A-j>', '<C-\\><C-n><C-w>j')
+vim.keymap.set({ 't', 'i' }, '<A-k>', '<C-\\><C-n><C-w>k')
+vim.keymap.set({ 't', 'i' }, '<A-l>', '<C-\\><C-n><C-w>l')
+vim.keymap.set('n', '<A-h>', '<C-w>h')
+vim.keymap.set('n', '<A-j>', '<C-w>j')
+vim.keymap.set('n', '<A-k>', '<C-w>k')
+vim.keymap.set('n', '<A-l>', '<C-w>l')
+-- enter insert mode automatically after opening terminal
+vim.keymap.set('n', '<leader>th', function()
+  vim.cmd('split | terminal')
+  vim.cmd('startinsert')
+end, { desc = 'Horizontal terminal' })
+-- enter insert mode automatically after opening terminal
+vim.keymap.set('n', '<leader>tv', function()
+  vim.cmd('vsplit | terminal')
+  vim.cmd('startinsert')
+end, { desc = 'Vertical terminal' })
 -- Move by display lines
-map('n', 'j', 'gj', { silent = true })
-map('n', 'k', 'gk', { silent = true })
+vim.keymap.set('n', 'j', 'gj', { silent = true })
+vim.keymap.set('n', 'k', 'gk', { silent = true })
 
+-- Copy to system clipboard (Normal mode: copy current line)
+vim.keymap.set({ 'n' }, '<leader>y', '"+yy', { desc = 'Yank to system clipboard' })
+-- Copy to system clipboard (Visual mode: copy selection)
+vim.keymap.set({ 'v' }, '<leader>y', '"+y', { desc = 'Yank selection to system clipboard' })
+-- Paste from system clipboard (Normal mode)
+vim.keymap.set({ 'n' }, '<leader>p', '"+p', { desc = 'Paste from system clipboard' })
+-- Paste from system clipboard (Visual mode, replaces selection)
+vim.keymap.set({ 'v' }, '<leader>p', '"+p', { desc = 'Paste from system clipboard' })
 
 ----------------------------------------------------------------------
 -- Autocmds & user commands

@@ -6,7 +6,6 @@ continuation_prompt = "[▸▹ ](dimmed white)"
 format = """$cmd_duration\
 $localip\
 $jobs\
-$sudo\
 $username\
 $directory\
 $character"""
@@ -27,11 +26,6 @@ vimcmd_replace_one_symbol = "◌"
 vimcmd_replace_symbol = "□"
 vimcmd_visual_symbol = "▼"
 
-[sudo]
-format = "[$symbol]($style)"
-style = "bold italic bright-purple"
-symbol = "⋈┈"
-disabled = false
 
 [username]
 style_user = "bright-yellow bold italic"
@@ -78,7 +72,9 @@ format = '\([$state( $progress_current/$progress_total)]($style)\) '
 style = "bright-black"
 
 [python]
-format = " [py](italic) [${symbol}]($style)"
+detect_extensions = []
+detect_files = []
+format = " [py](italic) [${symbol}]($style)($virtualenv)"
 symbol = "[⌉](bold bright-blue)⌊ "
 version_format = "${raw}"
 style = "bold bright-yellow"

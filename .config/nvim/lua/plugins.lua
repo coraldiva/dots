@@ -9,6 +9,8 @@ vim.pack.add({
   -- LSP
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/mason-org/mason.nvim',
+  -- markdown
+  'https://github.com/MeanderingProgrammer/render-markdown.nvim',
   --fomat code
   'git@github.com:stevearc/conform.nvim.git',
   -- Fuzzy finder
@@ -35,21 +37,27 @@ vim.cmd('colorscheme kanagawa')
 
 require('mason').setup()
 require('lualine').setup({
-  -- options = { theme = 'horizon' },
+  options = { theme = 'horizon' },
 })
 
+----------------------------------------------------------------------
+-- render-markdown
+----------------------------------------------------------------------
+require('render-markdown').setup({
+  preset = 'obsidian',
+})
 
 ----------------------------------------------------------------------
 --  fzf-lua
 ----------------------------------------------------------------------
 require('fzf-lua').setup({ fzf_colors = true })
-local map = vim.keymap.set
 -- Fuzzy finder
-map('n', '<leader>fb', function() require('fzf-lua').buffers() end, { desc = 'Buffers' })
-map('n', '<leader>ff', function() require('fzf-lua').files() end, { desc = 'Find Files (Root Dir)' })
-map('n', '<leader>fg', function() require('fzf-lua').live_grep() end, { desc = 'Find Files (git-files)' })
-map('n', '<leader>fr', function() require('fzf-lua').oldfiles() end, { desc = 'Recent' })
-map('n', '<leader>fn', '<cmd>enew<cr>', { desc = 'New File' })
+vim.keymap.set('n', '<leader>fb', function() require('fzf-lua').buffers() end, { desc = 'Buffers' })
+vim.keymap.set('n', '<leader>ff', function() require('fzf-lua').files() end, { desc = 'Find Files (Root Dir)' })
+vim.keymap.set('n', '<leader>fg', function() require('fzf-lua').live_grep() end, { desc = 'Live Grep (Project)' })
+vim.keymap.set('n', '<leader>fG', function() require('fzf-lua').live_grep_glob() end, { desc = 'Live Grep with Glob' })
+vim.keymap.set('n', '<leader>fr', function() require('fzf-lua').oldfiles() end, { desc = 'Recent' })
+vim.keymap.set('n', '<leader>fn', '<cmd>enew<cr>', { desc = 'New File' })
 
 
 
@@ -97,7 +105,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
 })
 
---In Normal mode, press <leader>f to format the current file.
+--In Normal mode, press <leader>cf to format the current file.
 vim.keymap.set({ "n", "v" }, "<leader>cf", function()
   require("conform").format({
     async = true, -- Enable asynchronous mode, without blocking the editor
@@ -110,11 +118,11 @@ end, { desc = "Format buffer" })
 -- Treesitter
 ----------------------------------------------------------------------
 require('nvim-treesitter').install({
-  'c', 'make', 'lua', 'bash', 'zsh', 'go',
+  'c', 'make', 'lua', 'python',
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = { 'c', 'make', 'lua', 'bash', 'zsh', 'go', },
+  pattern = { 'c', 'make', 'lua', 'python', },
   callback = function()
     pcall(vim.treesitter.start)
   end,

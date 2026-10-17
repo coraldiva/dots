@@ -4,7 +4,7 @@
 -- Monitor setup. Everything is left at the panel's preferred mode.
 hl.monitor({
   output   = "eDP-1",
-  mode     = "preferred",
+  mode     = "maxwidth", -- set fresh rates to 165Hz
   position = "auto",
   scale    = "auto",
   bitdepth = 8,
@@ -14,11 +14,12 @@ hl.monitor({
 hl.on("hyprland.start", function()
   hl.exec_cmd("hypridle")
   hl.exec_cmd("awww-daemon")
-  hl.exec_cmd("qs")
+  hl.exec_cmd("qs -d")
   hl.exec_cmd("fcitx5 -d")
   hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
+  -- for xdg-desktop-portal-gtk xdg-desktop-portal-hyprland work
   hl.exec_cmd("dbus-update-activation-environment --systemd --all")
 end)
 
@@ -27,6 +28,8 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.env("MOZ_ENABLE_WAYLAND", "1")
+-- hl.env("LIBVA_DRIVER_NAME", "nvidia")
+-- hl.env("NVD_BACKEND", "direct")
 
 -- Look and feel: gaps, borders, decoration, blur is in 01-blur, group bars,
 -- cursor, XWayland and misc session behaviour.
@@ -210,9 +213,10 @@ hl.gesture({
 })
 
 hl.device({
+  -- enable touchpad
   name    = "asce1200:00-04f3:32e2-touchpad",
 
-  enabled = 0,
+  enabled = 1,
 })
 -- Hyprland's blur options. They belong to the shell: the window rule at the
 -- bottom keeps every window out of the blur, so the only surfaces that are
@@ -227,7 +231,7 @@ hl.config({
     inactive_opacity = 1.0,
 
     blur             = {
-      enabled           = true,
+      enabled           = false,
       size              = 14,
       passes            = 3,
       brightness        = 1.15,  -- lift the samples above their source
@@ -356,14 +360,32 @@ hl.bind("SUPER + O", function()
 end)
 
 
-hl.bind("SUPER + R", hl.dsp.submap("resize"))
+hl.bind("SUPER + CTRL + R",
+  hl.dsp.submap("resize")
+)
+hl.on("keybinds.submap", function(name)
+  if name == "resize" then
+    hl.notification.create({
+      text      = "Resize mode: H/J/K/L, Esc/Enter to exit",
+      duration  = 2500,
+      color     = "#04a5e5",
+      font_size = 9,
+    })
+  end
+end)
 hl.define_submap("resize", function()
   hl.bind("L", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true })
   hl.bind("H", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true })
   hl.bind("K", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
   hl.bind("J", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true })
-  hl.bind("escape", hl.dsp.submap("reset"))
-  hl.bind("Return", hl.dsp.submap("reset"))
+  hl.bind("Return", function()
+    hl.dispatch(hl.dsp.exec_cmd("hyprctl dismissnotify"))
+    hl.dispatch(hl.dsp.submap("reset"))
+  end)
+  hl.bind("escape", function()
+    hl.dispatch(hl.dsp.exec_cmd("hyprctl dismissnotify"))
+    hl.dispatch(hl.dsp.submap("reset"))
+  end)
 end)
 
 hl.bind("SUPER + H", hl.dsp.focus({ direction = "left" }))
