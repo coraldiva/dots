@@ -16,4 +16,6 @@ setopt HIST_REDUCE_BLANKS   # Remove blank lines from the history
 alias ls='eza'
 alias la='eza -la'
 alias grep='grep --color=auto'
+alias vi='nvim'
+alias hx='helix'
 alias dot='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'

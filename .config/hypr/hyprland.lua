@@ -216,7 +216,7 @@ hl.device({
   -- enable touchpad
   name    = "asce1200:00-04f3:32e2-touchpad",
 
-  enabled = 1,
+  enabled = 0,
 })
 -- Hyprland's blur options. They belong to the shell: the window rule at the
 -- bottom keeps every window out of the blur, so the only surfaces that are
