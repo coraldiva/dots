@@ -11,6 +11,7 @@ vim.pack.add({
   'https://github.com/mason-org/mason.nvim',
   -- markdown
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
+  'https://github.com/sammaji/markdown-preview.nvim',
   --fomat code
   'git@github.com:stevearc/conform.nvim.git',
   -- Fuzzy finder
@@ -31,7 +32,7 @@ vim.pack.add({
 -- Plugin initialization
 ----------------------------------------------------------------------
 
-vim.cmd.colorscheme "catppuccin-macchiato"
+vim.cmd.colorscheme "catppuccin-mocha"
 
 require('mason').setup()
 require('lualine').setup()
@@ -43,6 +44,9 @@ require('render-markdown').setup({
   preset = 'obsidian',
 })
 
+require('markdown-preview').setup({
+  browser = { "firefox", "--new-window" }
+})
 ----------------------------------------------------------------------
 --  fzf-lua
 ----------------------------------------------------------------------
@@ -54,7 +58,6 @@ vim.keymap.set('n', '<leader>fg', function() require('fzf-lua').live_grep() end,
 vim.keymap.set('n', '<leader>fG', function() require('fzf-lua').live_grep_glob() end, { desc = 'Live Grep with Glob' })
 vim.keymap.set('n', '<leader>fr', function() require('fzf-lua').oldfiles() end, { desc = 'Recent' })
 vim.keymap.set('n', '<leader>fn', '<cmd>enew<cr>', { desc = 'New File' })
-
 
 
 
@@ -82,6 +85,7 @@ require('colorizer').setup({
 require("conform").setup({
   formatters_by_ft = {
     c = { "clang_format" },
+    python = { "ruff_fix", "ruff_format", "ruff_organize_imports" },
   },
   formatters = {
     clang_format = {

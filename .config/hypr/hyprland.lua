@@ -28,8 +28,6 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.env("MOZ_ENABLE_WAYLAND", "1")
--- hl.env("LIBVA_DRIVER_NAME", "nvidia")
--- hl.env("NVD_BACKEND", "direct")
 
 -- Look and feel: gaps, borders, decoration, blur is in 01-blur, group bars,
 -- cursor, XWayland and misc session behaviour.
@@ -43,7 +41,6 @@ hl.config({
 
     col              = {
       active_border   = { colors = { "#d20f39", }, angle = 45 },
-
       inactive_border = "rgba(595959aa)",
     },
 
@@ -216,7 +213,7 @@ hl.device({
   -- enable touchpad
   name    = "asce1200:00-04f3:32e2-touchpad",
 
-  enabled = 0,
+  enabled = 1,
 })
 -- Hyprland's blur options. They belong to the shell: the window rule at the
 -- bottom keeps every window out of the blur, so the only surfaces that are
@@ -231,7 +228,7 @@ hl.config({
     inactive_opacity = 1.0,
 
     blur             = {
-      enabled           = false,
+      enabled           = true,
       size              = 14,
       passes            = 3,
       brightness        = 1.15,  -- lift the samples above their source
@@ -275,13 +272,11 @@ hl.window_rule({
 -- Launching things: terminal, browser, file manager, menu, the shell's own
 -- panels, screenshot, fullscreen.
 
-hl.bind("ALT + TAB", hl.dsp.exec_cmd("qs ipc call switcher toggle"))
-
-hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty -d ~"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("foot"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("qs ipc call idle toggle"))
-hl.bind("SUPER + E", hl.dsp.exec_cmd("kitty -e yazi"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("foot yazi"))
 
 hl.bind("SUPER + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
 hl.bind("SUPER + semicolon", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
@@ -289,13 +284,13 @@ hl.bind("SUPER + semicolon", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind("CTRL + SHIFT + SPACE", hl.dsp.exec_cmd("pkill fcitx5 || fcitx5"))
 
 hl.bind("SUPER + D", hl.dsp.exec_cmd("qs ipc call notifications dismiss_all"))
-hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("qs ipc call notifications dnd_toggle"))
+-- hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("qs ipc call notifications dnd_toggle"))
 
 hl.bind("SUPER + Y", hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
 
 hl.bind("F6",
   hl.dsp.exec_cmd(
-    [[grim -g "$(slurp -o -c "#ff0000ff")" - | tee ~/Pictures/Screenshots/sc-$(date "+%Y%m%d-%H:%M:%S").png | wl-copy]]))
+    [[grim -g "$(slurp -o -c "#ff0000ff")" - | tee ~/Pictures/Screenshots/catch-$(date "+%Y%m%d-%H:%M:%S").png | wl-copy]]))
 -- Windows: focus, move, swap, the resize submap, and the monitor helpers.
 
 hl.bind("SUPER + V", hl.dsp.window.float({ action = "toggle" }))
@@ -537,93 +532,7 @@ hl.bind("SUPER + F1", function()
   })
 end)
 
--- Hyprland has no minimize: a window is parked on special:minimized and
--- carries the tag, which is the whole protocol between these binds.
-local MINIMIZE_TAG = "minimized"
-local MINIMIZE_WS  = "special:minimized"
 
-local function workspace_name(ws)
-  if ws and ws.name and ws.name ~= "" then
-    return ws.name
-  end
-  return nil
-end
-
-local function restore_target()
-  local here = workspace_name(hl.get_active_workspace())
-  if here ~= nil and not here:match("^special:") then
-    return here
-  end
-  for _, monitor in ipairs(hl.get_monitors()) do
-    if monitor.focused then
-      local regular = workspace_name(monitor.active_workspace)
-      if regular ~= nil then
-        return regular
-      end
-    end
-  end
-  return "1"
-end
-
-local function minimize_state(win)
-  for _, tag in ipairs(win.tags or {}) do
-    if tag == MINIMIZE_TAG then
-      return true
-    end
-  end
-  return false
-end
-
-local function minimize_window(win)
-  hl.dispatch(hl.dsp.window.tag({ tag = MINIMIZE_TAG, window = win }))
-  hl.dispatch(hl.dsp.window.move({ workspace = MINIMIZE_WS, window = win, follow = false }))
-end
-
-local function clear_minimize_tags(win)
-  local keep = {}
-  for _, tag in ipairs(win.tags or {}) do
-    if tag ~= MINIMIZE_TAG and not tag:match("^ws:") then
-      keep[#keep + 1] = tag
-    end
-  end
-
-  hl.dispatch(hl.dsp.window.clear_tags({ window = win }))
-  for _, tag in ipairs(keep) do
-    hl.dispatch(hl.dsp.window.tag({ tag = tag, window = win }))
-  end
-end
-
-local function restore_window(win, focus)
-  local target = restore_target()
-  hl.dispatch(hl.dsp.window.move({ workspace = target, window = win, follow = focus == true }))
-  clear_minimize_tags(win)
-end
-
-hl.bind("SUPER + M", function()
-  local win = hl.get_active_window()
-  if not win then return end
-
-  if minimize_state(win) then
-    restore_window(win, true)
-  else
-    minimize_window(win)
-  end
-end)
-
-hl.bind("SUPER + SHIFT + M", function()
-  local hadFocus = hl.get_active_window() ~= nil
-  local focused  = false
-  for _, win in ipairs(hl.get_windows()) do
-    if minimize_state(win) then
-      restore_window(win, false)
-      if not hadFocus and not focused then
-        hl.dispatch(hl.dsp.focus({ window = win }))
-        focused = true
-      end
-    end
-  end
-end)
---------------------------------------------------------------------------
 
 
 hl.bind("SUPER + S", hl.dsp.workspace.toggle_special("magic"))

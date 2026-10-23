@@ -6,6 +6,8 @@ source $ZDOTDIR/completion.zsh
 source $ZDOTDIR/keybindings.zsh
 source $ZDOTDIR/env.zsh
 source $ZDOTDIR/functions.zsh
+source $ZDOTDIR/foot-shell-integration.zsh
+
 
 
 

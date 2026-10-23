@@ -8,15 +8,17 @@ $localip\
 $jobs\
 $username\
 $directory\
-$character"""
+$character\
+"""
 
 right_format = """
 $python\
-$git_status"""
+$c\
+"""
 
 
 [character]
-format = "$symbol "
+format = " $symbol "
 success_symbol = "[◎](bold italic bright-yellow)"
 error_symbol = "[○](italic purple)"
 vimcmd_symbol = "[■](italic dimmed green)"
@@ -33,15 +35,13 @@ disabled = false
 show_always = false
 
 [directory]
-home_symbol = "⌂"
 truncation_length = 2
-truncation_symbol = "□ "
 read_only = " ◈"
 use_os_path_sep = true
 style = "italic blue"
 format = '[$path]($style)[$read_only]($read_only_style)'
 repo_root_style = 'bold blue'
-repo_root_format = '[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) [△](bold bright-blue)'
+repo_root_format = '[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) [](bold bright-blue)'
 
 
 [cmd_duration]
@@ -57,15 +57,14 @@ ssh_only = true
 format = " ◯[$localipv4](bold magenta)"
 disabled = false
 
-
-
 [python]
 detect_extensions = []
 detect_files = []
-format = " [py](italic) [${symbol}]($style)($virtualenv)"
-symbol = "[⌉](bold bright-blue)⌊ "
+format = " ($virtualenv)[${symbol}]($style)"
+symbol = "  "
 version_format = "${raw}"
 style = "bold bright-yellow"
 
-# [docker_context]
-# format = '[🐋 $context](blue bold)'
+[c]
+symbol = "  "
+format = " [$symbol]($style)"
