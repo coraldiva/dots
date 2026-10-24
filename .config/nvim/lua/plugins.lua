@@ -22,7 +22,7 @@ vim.pack.add({
   -- Surround editing
   { src = 'https://github.com/kylechui/nvim-surround', version = vim.version.range('4.x') },
   -- Colorschemes
-  { src = 'https://github.com/catppuccin/nvim',        name = 'catppuccin' },
+  'https://github.com/rebelot/kanagawa.nvim',
   -- Color highlighter
   'https://github.com/catgoose/nvim-colorizer.lua',
   'https://github.com/folke/which-key.nvim',
@@ -31,8 +31,7 @@ vim.pack.add({
 ----------------------------------------------------------------------
 -- Plugin initialization
 ----------------------------------------------------------------------
-
-vim.cmd.colorscheme "catppuccin-mocha"
+vim.cmd("colorscheme kanagawa")
 
 require('mason').setup()
 require('lualine').setup()

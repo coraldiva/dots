@@ -14,7 +14,7 @@ hl.monitor({
 hl.on("hyprland.start", function()
   hl.exec_cmd("hypridle")
   hl.exec_cmd("awww-daemon")
-  hl.exec_cmd("qs -d")
+  hl.exec_cmd("qs")
   hl.exec_cmd("fcitx5 -d")
   hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
@@ -260,23 +260,26 @@ hl.config({
 -- The window rule that makes the rest of this file shell-only. Layer surfaces
 -- (the bar, the four panels, the OSD, the notifications) are not windows, so
 -- their own blur regions are untouched by it.
-hl.window_rule({
-  name    = "no-window-blur",
-  match   = { class = ".*" },
-
-  no_blur = true,
-})
-
+-- hl.window_rule({
+--   name    = "no-window-blur",
+--   match   = { class = ".*" },
+--
+--   no_blur = true,
+-- })
+-- hl.window_rule({
+--   name  = "window-blur",
+--   match = { class = "kitty"},
+-- })
 
 
 -- Launching things: terminal, browser, file manager, menu, the shell's own
 -- panels, screenshot, fullscreen.
 
-hl.bind("SUPER + T", hl.dsp.exec_cmd("foot"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("qs ipc call idle toggle"))
-hl.bind("SUPER + E", hl.dsp.exec_cmd("foot yazi"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("kitty -e yazi"))
 
 hl.bind("SUPER + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
 hl.bind("SUPER + semicolon", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
