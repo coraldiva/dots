@@ -28,6 +28,7 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.env("MOZ_ENABLE_WAYLAND", "1")
+-- hl.env("XDG_CONFIG_HOME", "/home/yuki/.config")
 
 -- Look and feel: gaps, borders, decoration, blur is in 01-blur, group bars,
 -- cursor, XWayland and misc session behaviour.
@@ -40,7 +41,7 @@ hl.config({
     border_size      = 2,
 
     col              = {
-      active_border   = { colors = { "#d20f39", }, angle = 45 },
+      active_border   = { colors = { "#04a5e5", }, angle = 45 },
       inactive_border = "rgba(595959aa)",
     },
 
@@ -64,42 +65,7 @@ hl.config({
 
   },
 
-  animations = {
-    enabled = true,
-  },
-  group = {
-    merge_groups_on_drag = false,
-    auto_group           = true,
-    drag_into_group      = 2,
-    col                  = {
-      border_active          = "#04a5e5",
-      border_inactive        = "#1e1e2e",
-      border_locked_active   = "#fe640b",
-      border_locked_inactive = "#cad3f5",
-    },
-    groupbar             = {
-      font_family       = "Fira Code Nerd Font",
-      font_size         = 11,
-      text_color        = "#eff1f5",
-      height            = 12,
-      gaps_in           = 1,
-      gaps_out          = 1,
-      keep_upper_gap    = true,
-      indicator_gap     = 0,
-      indicator_height  = 0,
-      gradients         = true,
-      scrolling         = true,
-      rounding          = 9,
-      gradient_rounding = 9,
-      blur              = false,
-      col               = {
-        active          = "#45475a",
-        inactive        = "#16161D",
-        locked_active   = "#45475a",
-        locked_inactive = "#1e1e2e",
-      },
-    },
-  },
+
 
   misc = {
     disable_hyprland_logo        = true,
@@ -115,7 +81,8 @@ hl.config({
     allow_session_lock_restore   = true,
     session_lock_xray            = true,
     initial_workspace_tracking   = false,
-    focus_on_activate            = true
+    focus_on_activate            = true,
+    force_default_wallpaper      = -1,
   },
 
   binds = {
@@ -138,19 +105,149 @@ hl.config({
 })
 
 -- Animation curves, then the rules that use them.
-hl.curve("wind", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
-hl.curve("winIn", { type = "bezier", points = { { 0.1, 1.1 }, { 0.1, 1.1 } } })
-hl.curve("winOut", { type = "bezier", points = { { 0.3, -0.3 }, { 0, 1 } } })
-hl.curve("liner", { type = "bezier", points = { { 1, 1 }, { 1, 1 } } })
+hl.config({
+  animations = {
+    enabled = true,
+  },
+})
 
-hl.animation({ leaf = "windows", enabled = true, speed = 6, bezier = "wind", style = "slide" })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 6, bezier = "winIn", style = "slide" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 5, bezier = "winOut", style = "slide" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, bezier = "wind", style = "slide" })
-hl.animation({ leaf = "border", enabled = true, speed = 1, bezier = "liner" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 30, bezier = "liner", style = "loop" })
-hl.animation({ leaf = "fade", enabled = true, speed = 10, bezier = "default" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "wind", style = "slidevert" })
+-- Curves
+hl.curve("expressiveFastSpatial", {
+  type = "bezier",
+  points = { { 0.42, 1.67 }, { 0.21, 0.90 } }
+})
+hl.curve("expressiveSlowSpatial", {
+  type = "bezier",
+  points = { { 0.39, 1.29 }, { 0.35, 0.98 } }
+})
+hl.curve("expressiveDefaultSpatial", {
+  type = "bezier",
+  points = { { 0.38, 1.21 }, { 0.22, 1.00 } }
+})
+hl.curve("emphasizedDecel", {
+  type = "bezier",
+  points = { { 0.05, 0.7 }, { 0.1, 1 } }
+})
+hl.curve("emphasizedAccel", {
+  type = "bezier",
+  points = { { 0.3, 0 }, { 0.8, 0.15 } }
+})
+hl.curve("standardDecel", {
+  type = "bezier",
+  points = { { 0, 0 }, { 0, 1 } }
+})
+hl.curve("menu_decel", {
+  type = "bezier",
+  points = { { 0.1, 1 }, { 0, 1 } }
+})
+hl.curve("menu_accel", {
+  type = "bezier",
+  points = { { 0.52, 0.03 }, { 0.72, 0.08 } }
+})
+hl.curve("stall", {
+  type = "bezier",
+  points = { { 1, -0.1 }, { 0.7, 0.85 } }
+})
+-- Configs
+-- windows
+hl.animation({
+  leaf = "windowsIn",
+  enabled = true,
+  speed = 3,
+  bezier = "emphasizedDecel",
+  style = "popin 80%"
+})
+hl.animation({
+  leaf = "fadeIn",
+  enabled = true,
+  speed = 3,
+  bezier = "emphasizedDecel"
+})
+hl.animation({
+  leaf = "windowsOut",
+  enabled = true,
+  speed = 2,
+  bezier = "emphasizedDecel",
+  style = "popin 90%"
+})
+hl.animation({
+  leaf = "fadeOut",
+  enabled = true,
+  speed = 2,
+  bezier = "emphasizedDecel"
+})
+hl.animation({
+  leaf = "windowsMove",
+  enabled = true,
+  speed = 3,
+  bezier = "emphasizedDecel",
+  style = "slide"
+})
+hl.animation({
+  leaf = "border",
+  enabled = true,
+  speed = 10,
+  bezier = "emphasizedDecel"
+})
+
+-- layers
+hl.animation({
+  leaf = "layersIn",
+  enabled = true,
+  speed = 2.7,
+  bezier = "emphasizedDecel",
+  style = "popin 93%"
+})
+hl.animation({
+  leaf = "layersOut",
+  enabled = true,
+  speed = 2.4,
+  bezier = "menu_accel",
+  style = "popin 94%"
+})
+-- fade
+hl.animation({
+  leaf = "fadeLayersIn",
+  enabled = true,
+  speed = 0.5,
+  bezier = "menu_decel"
+})
+hl.animation({
+  leaf = "fadeLayersOut",
+  enabled = true,
+  speed = 2.7,
+  bezier = "stall"
+})
+-- workspaces
+hl.animation({
+  leaf = "workspaces",
+  enabled = true,
+  speed = 7,
+  bezier = "menu_decel",
+  style = "slide"
+})
+-- specialWorkspace
+hl.animation({
+  leaf = "specialWorkspaceIn",
+  enabled = true,
+  speed = 2.8,
+  bezier = "emphasizedDecel",
+  style = "slidevert"
+})
+hl.animation({
+  leaf = "specialWorkspaceOut",
+  enabled = true,
+  speed = 1.2,
+  bezier = "emphasizedAccel",
+  style = "slidevert"
+})
+-- zoom
+hl.animation({
+  leaf = "zoomFactor",
+  enabled = true,
+  speed = 3,
+  bezier = "standardDecel"
+})
 
 -- Layouts: dwindle, master and scrolling.
 hl.config({
@@ -173,14 +270,6 @@ hl.config({
     focus_fit_method         = 1,
     wrap_swapcol             = false,
     explicit_column_widths   = "0.5, 0.667, 1.0",
-  },
-})
-
--- Misc: keep the default wallpaper, no logo.
-hl.config({
-  misc = {
-    force_default_wallpaper = -1,
-    disable_hyprland_logo   = false,
   },
 })
 
@@ -213,73 +302,19 @@ hl.device({
   -- enable touchpad
   name    = "asce1200:00-04f3:32e2-touchpad",
 
-  enabled = 1,
-})
--- Hyprland's blur options. They belong to the shell: the window rule at the
--- bottom keeps every window out of the blur, so the only surfaces that are
--- blurred are the ones the shell declares a region for.
-
-hl.config({
-  decoration = {
-
-    -- active_opacity   = 0.95,
-    -- inactive_opacity = 0.93,
-    active_opacity   = 1.0,
-    inactive_opacity = 1.0,
-
-    blur             = {
-      enabled           = true,
-      size              = 14,
-      passes            = 3,
-      brightness        = 1.15,  -- lift the samples above their source
-      contrast          = 0.92,  -- flatten them, so busy backgrounds calm down
-      vibrancy          = 0.18,  -- put some colour back after the flattening
-      noise             = 0.015, -- the faint grain real frosted glass has
-      new_optimizations = true,
-      -- Pinned off, not left to the default: each of these makes the blur
-      -- reach surfaces that never asked for it. `popups` and
-      -- `input_methods` would glass the shell's own tray menus and
-      -- tooltips, `special` windows on a scratch workspace, and `xray`
-      -- swaps what is sampled for every surface at once.
-      xray              = false,
-      special           = false,
-      popups            = false,
-      input_methods     = false,
-      -- Hyprland's own default is true, which runs a blur pass behind
-      -- every surface including fully opaque ones - invisible where it
-      -- lands, but it means paying for blur nobody sees. False narrows
-      -- that to surfaces that are actually see-through. The shell does not
-      -- care either way: a declared region is blurred regardless (measured
-      -- identical with the flag on and off), and no window is see-through
-      -- any more, so nothing that shows blur loses it.
-      ignore_opacity    = false,
-    },
-  },
+  enabled = 0,
 })
 
--- The window rule that makes the rest of this file shell-only. Layer surfaces
--- (the bar, the four panels, the OSD, the notifications) are not windows, so
--- their own blur regions are untouched by it.
--- hl.window_rule({
---   name    = "no-window-blur",
---   match   = { class = ".*" },
---
---   no_blur = true,
--- })
--- hl.window_rule({
---   name  = "window-blur",
---   match = { class = "kitty"},
--- })
 
 
 -- Launching things: terminal, browser, file manager, menu, the shell's own
 -- panels, screenshot, fullscreen.
 
-hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("ghostty"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("qs ipc call idle toggle"))
-hl.bind("SUPER + E", hl.dsp.exec_cmd("kitty -e yazi"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("ghostty -e yazi"))
 
 hl.bind("SUPER + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
 hl.bind("SUPER + semicolon", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
@@ -475,6 +510,41 @@ hl.bind("SUPER + backslash", layout_bind({
   master    = hl.dsp.layout("swapwithmaster"),
 }))
 
+hl.config({
+  group = {
+    merge_groups_on_drag = false,
+    auto_group           = true,
+    drag_into_group      = 2,
+    col                  = {
+      border_active          = "#04a5e5",
+      border_inactive        = "#1e1e2e",
+      border_locked_active   = "#fe640b",
+      border_locked_inactive = "#cad3f5",
+    },
+    groupbar             = {
+      font_family       = "Fira Code Nerd Font",
+      font_size         = 11,
+      text_color        = "#eff1f5",
+      height            = 12,
+      gaps_in           = 1,
+      gaps_out          = 1,
+      keep_upper_gap    = true,
+      indicator_gap     = 0,
+      indicator_height  = 0,
+      gradients         = true,
+      scrolling         = true,
+      rounding          = 9,
+      gradient_rounding = 9,
+      blur              = false,
+      col               = {
+        active          = "#45475a",
+        inactive        = "#16161D",
+        locked_active   = "#45475a",
+        locked_inactive = "#1e1e2e",
+      },
+    },
+  },
+})
 hl.bind("SUPER + g", hl.dsp.group.toggle())
 hl.bind("SUPER + ALT + g", hl.dsp.group.lock())
 hl.bind("SUPER + ALT + bracketleft", hl.dsp.group.next())
@@ -628,6 +698,61 @@ local suppressMaximizeRule = hl.window_rule({
   suppress_event = "maximize",
 })
 suppressMaximizeRule:set_enabled(true)
+
+-- Hyprland's blur options. They belong to the shell: the window rule at the
+-- bottom keeps every window out of the blur, so the only surfaces that are
+-- blurred are the ones the shell declares a region for.
+hl.config({
+  decoration = {
+
+    -- active_opacity   = 0.95,
+    -- inactive_opacity = 0.93,
+    active_opacity   = 1.0,
+    inactive_opacity = 1.0,
+
+    blur             = {
+      enabled           = true,
+      size              = 14,
+      passes            = 3,
+      brightness        = 1.15,  -- lift the samples above their source
+      contrast          = 0.92,  -- flatten them, so busy backgrounds calm down
+      vibrancy          = 0.18,  -- put some colour back after the flattening
+      noise             = 0.015, -- the faint grain real frosted glass has
+      new_optimizations = true,
+      -- Pinned off, not left to the default: each of these makes the blur
+      -- reach surfaces that never asked for it. `popups` and
+      -- `input_methods` would glass the shell's own tray menus and
+      -- tooltips, `special` windows on a scratch workspace, and `xray`
+      -- swaps what is sampled for every surface at once.
+      xray              = false,
+      special           = false,
+      popups            = false,
+      input_methods     = false,
+      -- Hyprland's own default is true, which runs a blur pass behind
+      -- every surface including fully opaque ones - invisible where it
+      -- lands, but it means paying for blur nobody sees. False narrows
+      -- that to surfaces that are actually see-through. The shell does not
+      -- care either way: a declared region is blurred regardless (measured
+      -- identical with the flag on and off), and no window is see-through
+      -- any more, so nothing that shows blur loses it.
+      ignore_opacity    = false,
+    },
+  },
+})
+
+-- The window rule that makes the rest of this file shell-only. Layer surfaces
+-- (the bar, the four panels, the OSD, the notifications) are not windows, so
+-- their own blur regions are untouched by it.
+-- hl.window_rule({
+--   name    = "no-window-blur",
+--   match   = { class = ".*" },
+--
+--   no_blur = true,
+-- })
+-- hl.window_rule({
+--   name  = "window-blur",
+--   match = { class = "kitty"},
+-- })
 
 hl.window_rule({
   name     = "fix-xwayland-drags",

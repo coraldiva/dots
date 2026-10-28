@@ -67,3 +67,12 @@
 
 # System change
 - pacman -S rysnc
+
+# Unsloth docker config
+- sudo pacman -S nvidia-container-toolkit
+- sudo nvidia-ctk runtime configure --runtime=docker
+- sudo mkdir -p /etc/cdi
+- sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
+- sudo chmod 644 /etc/cdi/nvidia.yaml
+
+

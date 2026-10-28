@@ -52,6 +52,10 @@ vim.filetype.add({
 ----------------------------------------------------------------------
 -- Keymaps
 ----------------------------------------------------------------------
+-- Normal mode: <leader>w to save
+vim.keymap.set('n', '<leader>w', ':w<CR>', { desc = 'Save file' })
+-- Insert mode: <leader>w to save (exit insert, save, return to insert)
+vim.keymap.set('i', '<leader>w', '<Esc>:w<CR>a', { desc = 'Save file from insert mode' })
 
 -- Terminal / window navigation
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
