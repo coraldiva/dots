@@ -83,7 +83,7 @@ radius         = 12.0
 # Now playing: pause glyph followed by "Artist - Title" in one pill.
 [[bar.main.capsule_group]]
 id             = "g_media"
-members        = ["volume", "media"]
+members        = ["media"]
 fill           = "surface_container"
 padding        = 8.0
 widget_spacing = 6
@@ -93,7 +93,7 @@ radius         = 12.0
 # Now playing: pause glyph followed by "Artist - Title" in one pill.
 [[bar.main.capsule_group]]
 id             = "g_vol"
-members        = ["input-volume", "output-volume"]
+members        = ["input-volume", "volume"]
 fill           = "surface_container"
 padding        = 8.0
 widget_spacing = 6
@@ -158,9 +158,9 @@ color            = "on_surface"
 [widget.volume]
 type       = "volume"
 device     = "output"
-show_label = false
+show_label = true
 show_glyph = true
-icon_color = "primary"
+# icon_color = "primary"
 color      = "on_surface"
 font_scale = 0.83
 glyph = ""          # custom active glyph; empty = built-in dynamic icons
@@ -172,10 +172,6 @@ mute_color = "error"
 type = "volume"
 device = "input"
 show_label = true
-
-[widget.output-volume]
-type = "volume"
-device = "output"
 
 [widget.brightness]
 type       = "brightness"
