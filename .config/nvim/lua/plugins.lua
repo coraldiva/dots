@@ -17,24 +17,28 @@ vim.pack.add({
   -- Fuzzy finder
   'https://github.com/ibhagwan/fzf-lua',
   -- Statusline and icons
+  -- { src = 'https://github.com/nvim-mini/mini.statusline' },
   'https://github.com/nvim-tree/nvim-web-devicons',
   'https://github.com/nvim-lualine/lualine.nvim',
   -- Surround editing
   { src = 'https://github.com/kylechui/nvim-surround', version = vim.version.range('4.x') },
   -- Colorschemes
+  { src = "https://github.com/catppuccin/nvim",        name = "catppuccin" },
   'https://github.com/rebelot/kanagawa.nvim',
   -- Color highlighter
-  'https://github.com/catgoose/nvim-colorizer.lua',
+  -- 'https://github.com/catgoose/nvim-colorizer.lua',
   'https://github.com/folke/which-key.nvim',
 })
 
 ----------------------------------------------------------------------
 -- Plugin initialization
 ----------------------------------------------------------------------
-vim.cmd("colorscheme kanagawa")
+-- vim.cmd("colorscheme kanagawa")
+vim.cmd.colorscheme "catppuccin-mocha"
 
 require('mason').setup()
 require('lualine').setup()
+-- require('mini.statusline').setup()
 
 ----------------------------------------------------------------------
 -- render-markdown
@@ -54,28 +58,8 @@ require('fzf-lua').setup({ fzf_colors = true })
 vim.keymap.set('n', '<leader>fb', function() require('fzf-lua').buffers() end, { desc = 'Buffers' })
 vim.keymap.set('n', '<leader>ff', function() require('fzf-lua').files() end, { desc = 'Find Files (Root Dir)' })
 vim.keymap.set('n', '<leader>fg', function() require('fzf-lua').live_grep() end, { desc = 'Live Grep (Project)' })
-vim.keymap.set('n', '<leader>fG', function() require('fzf-lua').live_grep_glob() end, { desc = 'Live Grep with Glob' })
 vim.keymap.set('n', '<leader>fr', function() require('fzf-lua').oldfiles() end, { desc = 'Recent' })
 vim.keymap.set('n', '<leader>fn', '<cmd>enew<cr>', { desc = 'New File' })
-
-
-
-----------------------------------------------------------------------
--- colorizer
-----------------------------------------------------------------------
-require('colorizer').setup({
-  filetypes = { '*' },
-  options = {
-    parsers = {
-      css_fn = true,
-      names = { enable = false },
-    },
-    display = {
-      mode = 'virtualtext',
-      virtualtext = { position = 'after' },
-    },
-  },
-})
 
 
 ----------------------------------------------------------------------

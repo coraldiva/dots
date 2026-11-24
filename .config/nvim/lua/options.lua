@@ -3,39 +3,38 @@
 ----------------------------------------------------------------------
 -- Options
 ----------------------------------------------------------------------
-local o = vim.o
 -- Show absolute line number on the cursor line
-o.number = true
+vim.o.number = true
 -- Show line numbers relative to the cursor position
-o.relativenumber = true
+vim.o.relativenumber = true
 -- Ignore case when searching
-o.ignorecase = true
+vim.o.ignorecase = true
 -- Override 'ignorecase' if the search pattern contains uppercase letters
-o.smartcase = true
+vim.o.smartcase = true
 -- Highlight the screen line of the cursor
-o.cursorline = true
+vim.o.cursorline = true
 -- Keep at least 10 lines visible above and below the cursor
-o.scrolloff = 10
+vim.o.scrolloff = 10
 -- Show invisible characters such as tabs and trailing spaces
-o.list = true
+vim.o.list = true
 -- Enable 24-bit RGB colors in the terminal
-o.termguicolors = true
+vim.o.termguicolors = true
 -- Ask for confirmation instead of failing on unsaved changes
-o.confirm = true
+vim.o.confirm = true
 -- Number of spaces a tab character is displayed as
-o.tabstop = 2
+vim.o.tabstop = 2
 -- Number of spaces used for each step of (auto)indent
-o.shiftwidth = 2
+vim.o.shiftwidth = 2
 -- Number of spaces inserted when pressing Tab in insert mode
-o.softtabstop = 2
+vim.o.softtabstop = 2
 -- Use spaces instead of tabs when indenting
-o.expandtab = true
+vim.o.expandtab = true
 -- Copy the indentation of the previous line when starting a new line
-o.smartindent = true
+vim.o.smartindent = true
 -- Copy the indentation of the previous line (base behavior for autoindent)
-o.autoindent = true
+vim.o.autoindent = true
 -- Wrap long lines at word boundaries instead of mid-word
-o.linebreak = true
+vim.o.linebreak = true
 
 ----------------------------------------------------------------------
 -- Filetypes
@@ -53,9 +52,12 @@ vim.filetype.add({
 -- Keymaps
 ----------------------------------------------------------------------
 -- Normal mode: <leader>w to save
-vim.keymap.set('n', '<leader>w', ':w<CR>', { desc = 'Save file' })
+-- vim.keymap.set('n', '<C-s>', ':w<CR>', { desc = "Save file" })
+vim.keymap.set('n', '<leader>w', ':w<CR>', { desc = "Save file" })
 -- Insert mode: <leader>w to save (exit insert, save, return to insert)
-vim.keymap.set('i', '<leader>w', '<Esc>:w<CR>a', { desc = 'Save file from insert mode' })
+-- The <Space> are mapped in the insert mode, which causes a delay when <space> are input.
+-- vim.keymap.set('i', '<leader>w', '<Esc>:w<CR>a', { desc = 'Save file from insert mode' })
+-- vim.keymap.set('i', '<C-s>', '<Esc>:w<CR>a', { desc = "Save file from insert mode" })
 
 -- Terminal / window navigation
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
@@ -78,8 +80,8 @@ vim.keymap.set('n', '<leader>tv', function()
   vim.cmd('startinsert')
 end, { desc = 'Vertical terminal' })
 -- Move by display lines
-vim.keymap.set('n', 'j', 'gj', { silent = true })
-vim.keymap.set('n', 'k', 'gk', { silent = true })
+-- vim.keymap.set('n', 'j', 'gj', { silent = true })
+-- vim.keymap.set('n', 'k', 'gk', { silent = true })
 
 -- Copy to system clipboard (Normal mode: copy current line)
 vim.keymap.set({ 'n' }, '<leader>y', '"+yy', { desc = 'Yank to system clipboard' })

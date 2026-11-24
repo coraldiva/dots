@@ -1,3 +1,7 @@
 font-size = 16
-theme = Catppuccin Mocha
-font-family = JetBrainsMono Nerd Font Mono
+font-family = Fira Code
+
+window-padding-y = 0
+window-padding-balance = true
+
+config-file = ?auto/theme.ghostty
