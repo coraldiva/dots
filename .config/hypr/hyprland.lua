@@ -14,7 +14,7 @@ hl.on("hyprland.start", function()
   -- hl.exec_cmd("awww-daemon")
   hl.exec_cmd("noctalia")
   hl.exec_cmd("fcitx5 -d")
-  hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+  -- hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
   -- for xdg-desktop-portal-gtk xdg-desktop-portal-hyprland work
@@ -163,15 +163,17 @@ end
 hl.bind("SUPER + T", hl.dsp.exec_cmd("ghostty --working-directory=~"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"))
+hl.bind("SUPER + alt + B", hl.dsp.exec_cmd("flatpak run org.ladybird.Ladybird"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd("ghostty -e yazi"))
 hl.bind("CTRL + SHIFT + SPACE", hl.dsp.exec_cmd("pkill fcitx5 || fcitx5"))
-hl.bind("CTRL + alt + l", hl.dsp.exec_cmd("noctalia msg session lock"))
 
 hl.bind("super + M",
   hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind("F6",
-  hl.dsp.exec_cmd(
-    [[grim -g "$(slurp -d -o -c "#ff0000ff")" - | tee ~/Pictures/Screenshots/catch-$(date "+%Y%m%d-%H:%M:%S").png | wl-copy]]))
+-- hl.bind("F6",
+--   hl.dsp.exec_cmd(
+--     [[grim -g "$(slurp -d -o -c "#ff0000ff")" - | tee ~/Pictures/Screenshots/catch-$(date "+%Y%m%d-%H:%M:%S").png | wl-copy]]))
+
+
 
 
 
@@ -183,15 +185,18 @@ hl.bind("F6",
 
 --Noctalia Core binds
 hl.bind("SUPER + semicolon", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
-hl.bind("SUPER +S", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
+hl.bind("SUPER + r", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
 hl.bind("SUPER +comma", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
 hl.bind("ALT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
 hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold reverse"))
--- hl.bind("SUPER + D", hl.dsp.exec_cmd("noctalia msg notifications dismiss-all"))
+hl.bind("SUPER + D", hl.dsp.exec_cmd("noctalia msg notification-clear-active"))
 hl.bind("SUPER + Y", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("noctalia msg caffeine-toggle"))
 hl.bind("SUPER + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
-
+hl.bind("CTRL + alt + l", hl.dsp.exec_cmd("noctalia msg session lock"))
+hl.bind("F6", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+hl.bind("ctrl + F6", hl.dsp.exec_cmd("noctalia msg screenshot-annotate"))
+hl.bind("shift + F6", hl.dsp.exec_cmd("noctalia msg annotate"))
 --Noctalia Media keys
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"))
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"))

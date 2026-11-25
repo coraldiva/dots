@@ -1,15 +1,24 @@
 [shell]
-font_family = "JetBrainsMono Nerd Font Mono"
+font_family           = "JetBrainsMono Nerd Font Mono"
+polkit_agent          = true
+polkit_colorize_icons = true
+avatar_path           = "/home/yuki/Pictures/wallpaper/s9s.png"
 
-# The reference's palette: a light base with rust/cyan/green accents
-# (generated from the same wallpaper by the Quickshell bar).
+[shell.screenshot]
+directory = "/home/yuki/Pictures/Screenshots"
+pipe_to_command      = false # pipe the PNG to a shell command on stdin
+pipe_command         = ""
+
 [theme]
 mode              = "dark"
 shell_mode        = "light"
 source            = ""
 
 [wallpaper.default]
-path = "/home/yuki/Pictures/wallpaper/ska.jpg"
+path = "/home/yuki/Pictures/wallpaper/s9s.png"
+
+[wallpaper]
+fill_mode = "crop"
 
 [weather]
 enabled = true
@@ -25,178 +34,15 @@ address = "Tokyo, Japan"
 enabled          = true
 cpu_poll_seconds = 1.0
 
-# ── Bar ───────────────────────────────────────────────────────────────────────
 
-[bar.main]
-position             = "top"
-layer                = "top"
-thickness            = 32
-background_opacity   = 0.472          # white glass, as in theme/Theme.qml
-compositor_blur      = true
-shadow               = false
-border_width         = 0.0
+[shell.window_switcher]
+style = "grid"
 
-# Flush with every screen edge, square corners.
-radius               = 0.0
-radius_top_left      = 0.0
-radius_top_right     = 0.0
-radius_bottom_left   = 0.0
-radius_bottom_right  = 0.0
-concave_edge_corners = false
-margin_ends          = 0
-margin_edge          = 0
-margin_opposite_edge = 0
-padding              = 10
-widget_spacing       = 8
+[storage]
+key_source = "file"
+key_file = "/home/yuki/.local/state/noctalia/storage-master-key"
 
-# Pills: 24 px tall inside the 32 px bar, fully rounded, mostly translucent.
-capsule            = true
-capsule_fill       = "surface_container"
-capsule_opacity    = 0.369
-capsule_thickness  = 0.75
-capsule_radius     = 12.0
-capsule_padding    = 4
-capsule_border     = ""
-hover_highlight    = false
-
-scale              = 1.0
-font_scale         = 1.0
-font_weight        = 500
-font_family        = "JetBrainsMono Nerd Font Mono"
-
-start  = ["weather", "group:g_clock", "workspaces", "group:g_media"]
-center = ["active_window"]
-end    = ["group:g_vol", "brightness", "sysmon", "temp", "network", "bluetooth",
-          "caffeine", "battery", "tray"]
-
-# Time and date share one pill: time in the primary text colour, date muted.
-[[bar.main.capsule_group]]
-id             = "g_clock"
-members        = ["clock", "date"]
-fill           = "surface_container"
-padding        = 8.0
-widget_spacing = 8
-opacity        = 0.369
-radius         = 12.0
-
-
-# Now playing: pause glyph followed by "Artist - Title" in one pill.
-[[bar.main.capsule_group]]
-id             = "g_media"
-members        = ["media"]
-fill           = "surface_container"
-padding        = 8.0
-widget_spacing = 6
-opacity        = 0.369
-radius         = 12.0
-
-# Now playing: pause glyph followed by "Artist - Title" in one pill.
-[[bar.main.capsule_group]]
-id             = "g_vol"
-members        = ["input-volume", "volume"]
-fill           = "surface_container"
-padding        = 8.0
-widget_spacing = 6
-opacity        = 0.369
-radius         = 12.0
-
-# ── Widgets ───────────────────────────────────────────────────────────────────
-
-[widget.clock]
-type       = "clock"
-format     = "{:%H:%M}"
-color      = "on_surface"
-font_scale = 0.85
-
-[widget.date]
-type       = "clock"
-format     = "{:%a %b %d}"
-color      = "on_surface_variant"
-font_scale = 0.85
-
-[widget.workspaces]
-type                  = "workspaces"
-style                 = "regular"
-capsule               = false
-scale                 = 1.5
-font_scale            = 0.55
-pill_scale            = 1.0
-show_labels           = true
-show_icons            = true
-label_source          = "id"
-max_label_chars       = 1
-active_pill_size      = 1.35
-inactive_pill_size    = 1.0
-focused_color         = "primary"
-occupied_color        = "surface_container"
-empty_color           = "surface_container"
-urgent_color          = "error"
-change_color_on_hover = false
-
-
-[widget.media]
-type               = "media"
-hide_album_art     = true
-artist_first       = true
-min_length         = 80
-max_length         = 200
-title_scroll       = "none"
-hide_when_no_media = true
-color              = "on_surface"
-font_scale         = 0.83
-
-[widget.active_window]
-type             = "active_window"
-display          = "text_only"
-capsule          = false
-title_scroll     = "none"
-min_length       = 80
-max_length       = 200
-show_empty_label = false
-color            = "on_surface"
-
-[widget.volume]
-type       = "volume"
-device     = "output"
-show_label = true
-show_glyph = true
-# icon_color = "primary"
-color      = "on_surface"
-font_scale = 0.83
-glyph = ""          # custom active glyph; empty = built-in dynamic icons
-mute_glyph = ""     # custom mute/0% glyph; empty = built-in mute icon
-effects_profile_glyphs = { Gaming = "device-gamepad", Music = "music" }
-mute_color = "error"
-
-[widget.input-volume]
-type = "volume"
-device = "input"
-show_label = true
-
-[widget.brightness]
-type       = "brightness"
-show_glyph = true
-show_label = true
-font_scale = 0.83
-
-[widget.network]
-type       = "network"
-show_label = true
-font_scale = 0.83
-
-[widget.bluetooth]
-type       = "bluetooth"
-show_label = true
-font_scale = 0.83
-
-# Filled brown while keeping the screen awake, like the reference pill.
-[widget.caffeine]
-type               = "caffeine"
-
-
-[widget.tray]
-type = "tray"
-
+# ── Lock screen ────────────────────────────────────────────────
 [idle]
 behavior_order = ["lock-dim", "screen-off", "suspend"]
 
@@ -223,9 +69,6 @@ blurred_desktop = false
 blur_intensity  = 0.0
 tint_intensity  = 0.0
 transition      = ["disc"]
-
-[wallpaper]
-fill_mode = "crop"
 
 [lockscreen_widgets]
 enabled        = true
@@ -304,3 +147,173 @@ show_unlock_hint     = false
 input_opacity        = 0.92
 input_radius         = 19.0
 center_password_text = true
+
+# ── Bar ───────────────────────────────────────────────────────────────────────
+
+[bar.main]
+position             = "top"
+layer                = "top"
+thickness            = 32
+background_opacity   = 0.472          # white glass, as in theme/Theme.qml
+compositor_blur      = true
+shadow               = false
+border_width         = 0.0
+
+# Flush with every screen edge, square corners.
+radius               = 0.0
+radius_top_left      = 0.0
+radius_top_right     = 0.0
+radius_bottom_left   = 0.0
+radius_bottom_right  = 0.0
+concave_edge_corners = false
+margin_ends          = 0
+margin_edge          = 0
+margin_opposite_edge = 0
+padding              = 10
+widget_spacing       = 8
+
+# Pills: 24 px tall inside the 32 px bar, fully rounded, mostly translucent.
+capsule            = true
+capsule_fill       = "surface_container"
+capsule_opacity    = 0.369
+capsule_thickness  = 0.75
+capsule_radius     = 12.0
+capsule_padding    = 4
+capsule_border     = ""
+hover_highlight    = false
+
+scale              = 1.0
+font_scale         = 1.0
+font_weight        = 500
+font_family        = "JetBrainsMono Nerd Font Mono"
+
+start  = ["group:g_clock", "weather", "workspaces", "media"]
+center = ["active_window"]
+#end    = ["group:g_vol", "brightness", "sysmon", "temp", "network", "bluetooth",
+          # "caffeine", "battery", "tray"]
+end    = ["tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery"]
+
+# Time and date share one pill: time in the primary text colour, date muted.
+[[bar.main.capsule_group]]
+id             = "g_clock"
+members        = ["clock", "date"]
+fill           = "surface_container"
+padding        = 8.0
+widget_spacing = 8
+opacity        = 0.369
+radius         = 12.0
+
+
+# Now playing: pause glyph followed by "Artist - Title" in one pill.
+[[bar.main.capsule_group]]
+id             = "g_media"
+members        = ["media"]
+fill           = "surface_container"
+padding        = 8.0
+widget_spacing = 6
+opacity        = 0.369
+radius         = 12.0
+
+
+# ── Widgets ───────────────────────────────────────────────────────────────────
+[widget.active_window]
+type             = "active_window"
+display          = "icon_and_text"
+colorize_icons   = false
+capsule          = false
+title_scroll     = "none"
+min_length       = 80
+max_length       = 200
+show_empty_label = false
+color            = "on_surface"
+
+[widget.clock]
+type       = "clock"
+format     = "{:%H:%M}"
+color      = "on_surface"
+font_scale = 0.85
+
+[widget.date]
+type       = "clock"
+format     = "{:%a %b %d}"
+color      = "on_surface_variant"
+font_scale = 0.85
+
+[widget.workspaces]
+type                  = "workspaces"
+style                 = "regular"
+capsule               = false
+scale                 = 1.5
+font_scale            = 0.55
+pill_scale            = 1.0
+show_labels           = true
+show_icons            = true
+label_source          = "id"
+max_label_chars       = 1
+active_pill_size      = 1.35
+inactive_pill_size    = 1.0
+focused_color         = "primary"
+occupied_color        = "surface_container"
+empty_color           = "surface_container"
+urgent_color          = "error"
+change_color_on_hover = false
+
+
+[widget.media]
+type               = "media"
+album_art_only     = false
+rotate_album_art   = true
+circular_album_art = true
+hide_album_art     = false
+artist_first       = false
+peek               = false
+min_length         = 80
+max_length         = 200
+title_scroll       = "none"
+hide_when_no_media = true
+color              = "on_surface"
+font_scale         = 0.83
+
+
+[widget.volume]
+type       = "volume"
+device     = "output"
+show_label = true
+show_glyph = true
+# icon_color = "primary"
+color      = "on_surface"
+font_scale = 0.83
+glyph = ""          # custom active glyph; empty = built-in dynamic icons
+mute_glyph = ""     # custom mute/0% glyph; empty = built-in mute icon
+effects_profile_glyphs = { Gaming = "device-gamepad", Music = "music" }
+mute_color = "error"
+
+[widget.input-volume]
+type = "volume"
+device = "input"
+show_label = true
+
+[widget.brightness]
+type       = "brightness"
+show_glyph = true
+show_label = true
+font_scale = 0.83
+
+[widget.network]
+type       = "network"
+show_label = true
+font_scale = 0.83
+
+[widget.bluetooth]
+type       = "bluetooth"
+show_label = true
+font_scale = 0.83
+
+# Filled brown while keeping the screen awake, like the reference pill.
+[widget.caffeine]
+type               = "caffeine"
+
+[widget.tray]
+type = "tray"
+
+
