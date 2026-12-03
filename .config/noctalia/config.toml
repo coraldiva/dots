@@ -3,6 +3,14 @@ font_family           = "JetBrainsMono Nerd Font Mono"
 polkit_agent          = true
 polkit_colorize_icons = true
 avatar_path           = "/home/yuki/Pictures/wallpaper/s9s.png"
+external_ip_enabled = true
+
+
+[audio]
+spectrum_frame_rate = 165
+
+[bluetooth]
+connect_when_enabled = true
 
 [shell.screenshot]
 directory = "/home/yuki/Pictures/Screenshots"
@@ -12,13 +20,14 @@ pipe_command         = ""
 [theme]
 mode              = "dark"
 shell_mode        = "light"
-source            = ""
+# source            = ""
 
-[wallpaper.default]
-path = "/home/yuki/Pictures/wallpaper/s9s.png"
+# [wallpaper.default]
+# path = "/home/yuki/Pictures/wallpaper/s9s.png"
 
 [wallpaper]
 fill_mode = "crop"
+directory = "/home/yuki/Pictures/wallpaper"
 
 [weather]
 enabled = true
@@ -28,7 +37,7 @@ effects = true
 
 [location]
 auto_locate = false
-address = "Tokyo, Japan"
+address = "Shanghai, China"
 
 [system.monitor]
 enabled          = true
@@ -133,7 +142,7 @@ placement_height  = 1000.0
 rotation          = 0.0
 
 [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-show_session_buttons = false
+show_session_buttons = true
 show_media           = true
 show_media_controls  = true
 show_weather         = false
@@ -154,8 +163,8 @@ center_password_text = true
 position             = "top"
 layer                = "top"
 thickness            = 32
-background_opacity   = 0.472          # white glass, as in theme/Theme.qml
-compositor_blur      = true
+# background_opacity   = 0.472          # white glass, as in theme/Theme.qml
+compositor_blur      = false
 shadow               = false
 border_width         = 0.0
 
@@ -169,23 +178,23 @@ concave_edge_corners = false
 margin_ends          = 0
 margin_edge          = 0
 margin_opposite_edge = 0
-padding              = 10
-widget_spacing       = 8
+# padding              = 10
+# widget_spacing       = 8
 
 # Pills: 24 px tall inside the 32 px bar, fully rounded, mostly translucent.
-capsule            = true
-capsule_fill       = "surface_container"
-capsule_opacity    = 0.369
-capsule_thickness  = 0.75
-capsule_radius     = 12.0
-capsule_padding    = 4
-capsule_border     = ""
-hover_highlight    = false
+# capsule            = true
+# capsule_fill       = "surface_container"
+# capsule_opacity    = 0.369
+# capsule_thickness  = 0.75
+# capsule_radius     = 12.0
+# capsule_padding    = 4
+# capsule_border     = ""
+# hover_highlight    = false
 
 scale              = 1.0
-font_scale         = 1.0
+font_scale         = 1.2
 font_weight        = 500
-font_family        = "JetBrainsMono Nerd Font Mono"
+font_family        = "Fira Code"
 
 start  = ["group:g_clock", "weather", "workspaces", "media"]
 center = ["active_window"]

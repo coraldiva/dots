@@ -160,11 +160,11 @@ end
 
 -- Launching things: terminal, browser, file manager, menu, the shell's own
 -- panels and screenshot.
-hl.bind("SUPER + T", hl.dsp.exec_cmd("ghostty --working-directory=~"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("alacritty"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"))
 hl.bind("SUPER + alt + B", hl.dsp.exec_cmd("flatpak run org.ladybird.Ladybird"))
-hl.bind("SUPER + E", hl.dsp.exec_cmd("ghostty -e yazi"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("thunar"))
 hl.bind("CTRL + SHIFT + SPACE", hl.dsp.exec_cmd("pkill fcitx5 || fcitx5"))
 
 hl.bind("super + M",
@@ -192,7 +192,9 @@ hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold 
 hl.bind("SUPER + D", hl.dsp.exec_cmd("noctalia msg notification-clear-active"))
 hl.bind("SUPER + Y", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("noctalia msg caffeine-toggle"))
-hl.bind("SUPER + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
+-- hl.bind("SUPER + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
+hl.bind("SUPER + W", hl.dsp.exec_cmd("noctalia msg wallpaper-random"))
+hl.bind("SUPER + shift + W", hl.dsp.exec_cmd("noctalia msg wallpaper-set color:#ccd0da"))
 hl.bind("CTRL + alt + l", hl.dsp.exec_cmd("noctalia msg session lock"))
 hl.bind("F6", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 hl.bind("ctrl + F6", hl.dsp.exec_cmd("noctalia msg screenshot-annotate"))
@@ -223,8 +225,8 @@ hl.layer_rule({
     namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
   },
   -- ignore_alpha = 0.5,
-  blur = true,
-  blur_popups = true,
+  blur = false,
+  blur_popups = false,
 })
 
 

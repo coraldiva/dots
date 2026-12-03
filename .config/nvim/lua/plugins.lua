@@ -33,8 +33,8 @@ vim.pack.add({
 ----------------------------------------------------------------------
 -- Plugin initialization
 ----------------------------------------------------------------------
--- vim.cmd("colorscheme kanagawa")
-vim.cmd.colorscheme "catppuccin-mocha"
+vim.cmd("colorscheme kanagawa")
+-- vim.cmd.colorscheme "catppuccin-mocha"
 
 require('mason').setup()
 require('lualine').setup()
@@ -75,18 +75,18 @@ require("conform").setup({
       prepend_args = { "--style=Google" },
     },
   },
-  format_on_save = {
-    timeout_ms = 500,
-    lsp_format = "fallback",
-  },
+  -- format_on_save = {
+  --   timeout_ms = 500,
+  --   lsp_format = "fallback",
+  -- },
 })
 
-vim.api.nvim_create_autocmd("BufWritePre", {
-  pattern = "*",
-  callback = function(args)
-    require("conform").format({ bufnr = args.buf })
-  end,
-})
+-- vim.api.nvim_create_autocmd("BufWritePre", {
+--   pattern = "*",
+--   callback = function(args)
+--     require("conform").format({ bufnr = args.buf })
+--   end,
+-- })
 
 --In Normal mode, press <leader>cf to format the current file.
 vim.keymap.set({ "n", "v" }, "<leader>cf", function()

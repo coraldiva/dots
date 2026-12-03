@@ -34,4 +34,4 @@ plugins=(
 plugin-source $plugins
 
 # Initialize the completion system after plugins are loaded.
-# autoload -U compinit && compinit
+autoload -U compinit && compinit

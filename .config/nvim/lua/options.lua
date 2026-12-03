@@ -52,7 +52,7 @@ vim.filetype.add({
 -- Keymaps
 ----------------------------------------------------------------------
 -- Normal mode: <leader>w to save
--- vim.keymap.set('n', '<C-s>', ':w<CR>', { desc = "Save file" })
+vim.keymap.set('n', '<C-s>', ':w<CR>', { desc = "Save file" })
 vim.keymap.set('n', '<leader>w', ':w<CR>', { desc = "Save file" })
 -- Insert mode: <leader>w to save (exit insert, save, return to insert)
 -- The <Space> are mapped in the insert mode, which causes a delay when <space> are input.

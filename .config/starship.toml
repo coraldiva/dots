@@ -13,7 +13,6 @@ $character\
 
 right_format = """
 $python\
-$c\
 """
 
 
@@ -65,6 +64,3 @@ symbol = "  "
 version_format = "${raw}"
 style = "bold bright-yellow"
 
-[c]
-symbol = "  "
-format = " [$symbol]($style)"
