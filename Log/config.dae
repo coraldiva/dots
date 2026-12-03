@@ -1,0 +1,107 @@
+global {
+    log_level: warn
+    tproxy_port: 12345
+    allow_insecure: false
+    check_interval: 30s
+    check_tolerance: 50ms
+    lan_interface: wlan0
+    wan_interface: auto
+    udp_check_dns: 'dns.google.com:53,8.8.8.8,2001:4860:4860::8888'
+    tcp_check_url: 'http://cp.cloudflare.com,1.1.1.1,2606:4700:4700::1111'
+    dial_mode: domain
+    tcp_check_http_method: HEAD
+    disable_waiting_network: true
+    auto_config_kernel_parameter: true
+    sniffing_timeout: 100ms
+    tls_implementation: tls
+    utls_imitate: chrome_auto
+    tproxy_port_protect: true
+    so_mark_from_dae: 0
+}
+
+subscription {
+    #old_sub: 'https://dasho.pqjc.site/api/v1/pq/2c156407336c755d2bf444cdbd9ff7ec'
+    #new_sub: 'https-file://popcornlab.de/api/v1/miaomiao?OuO=5e01344233cbaf748381235c8bda5297'
+    new_sub: 'https://sub.xnyun.wiki/xxntoken=/67a0ac883c60aa4e8a30ec521582a932'
+}
+
+dns {
+  upstream {
+    googledns: 'tcp+udp://dns.google:53'
+    alidns: 'udp://dns.alidns.com:53'
+  }
+  routing {
+    # 根据 DNS 查询，决定使用哪个 DNS 上游。
+    # 按由上到下的顺序匹配。
+    request {
+      # 对于中国大陆域名使用 alidns，其他使用 googledns 查询。
+      qname(geosite:cn) -> alidns
+      # fallback 意为 default。
+      fallback: googledns
+    }
+  }
+}
+
+group {
+    proxy {
+        policy: min_moving_avg
+        filter: subtag(new_sub) && name(keyword: 'J')
+    }
+
+    sg {
+        policy: min_moving_avg
+        filter: subtag(my_sub) && name(keyword: 'H')
+    }
+}
+
+routing {
+    pname(NetworkManager) -> direct
+    dip(224.0.0.0/3, 'ff00::/8') -> direct
+    dscp(4) -> direct
+
+    dip(geoip:private) -> direct
+    
+    ### OpenAI
+    domain(geosite:openai) -> proxy
+
+    ### AppleCN
+    domain(geosite:apple@cn) -> direct
+
+    ### SteamCN
+    domain(geosite:steam@cn) -> direct
+
+    ### telegram
+    #dip(geoip:telegram) -> proxy
+
+    ### WX DOMAIN
+    domain(geosite:tencent) -> direct
+
+    ### Github
+    domain(geosite:github) -> proxy
+
+    ### Docker
+    domain(geosite:docker) -> proxy
+
+    ### DIRECT MACHINE
+    # mac("BC:24:11:XX:XX:XX") -> direct
+    
+    ### Game
+    domain(geosite: category-games@cn) -> direct
+
+    ### Write your rules below.
+    ### 如果使用小米路由器，配置放行，避免内存泄露
+    #domain(suffix: miwifi.com) -> direct(must)
+    ### 小米系统更新CDN
+    #domain(suffix: cdn.pandora.xiaomi.com) -> direct(must)
+    ### 小米电视
+    #domain(suffix: tv.global.mi.com) -> direct(must)
+
+    ### 禁用Quic，避免CPU高负载及内存泄露
+    l4proto(udp) && dport(443) -> block
+    domain(geosite:geolocation-!cn) -> proxy
+    dip(geoip:cn) -> direct
+    #domain(geosite:china-list) -> direct
+    domain(geosite:cn) -> direct
+
+    fallback: proxy
+}
