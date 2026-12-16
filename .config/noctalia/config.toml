@@ -194,7 +194,7 @@ margin_opposite_edge = 0
 scale              = 1.0
 font_scale         = 1.2
 font_weight        = 500
-font_family        = "Fira Code"
+font_family        = "JetBrainsMono Nerd Font Mono"
 
 start  = ["group:g_clock", "weather", "workspaces", "media"]
 center = ["active_window"]
