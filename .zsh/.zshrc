@@ -1,6 +1,7 @@
 source $ZDOTDIR/plugin-manager.zsh
 source $ZDOTDIR/plugins.zsh
 source $ZDOTDIR/completion.zsh
+source $ZDOTDIR/term_shell_integerity.zsh
 
 #hitory setting
 HISTFILE=~/.histfile
@@ -81,8 +82,8 @@ bindkey "^?" backward-delete-char
 bindkey "^d" delete-char-or-list
 
 # stty
-stty eof '^-'
-stty eof undef
+# stty eof '^-'
+# stty eof undef
 
 # navget history
 bindkey "^n" up-line-or-history
@@ -97,25 +98,3 @@ bindkey "^f" forward-char
 bindkey "^b" backward-char
 
 
-
-#-------------------------------------------------------------
-# 自动加载钩子管理工具
-autoload -Uz add-zsh-hook
-
-# 命令执行结束后，将标题重置为当前目录和Shell名称
-_xterm_title_precmd () {
-    print -Pn -- '\e]2;%~ : zsh\a'
-}
-
-# 命令开始执行前，将标题设置为正在运行的命令
-_xterm_title_preexec () {
-    # $1 是即将执行的完整命令字符串
-    print -Pn -- '\e]2;%~ : ' && print -n -- "${(q)1}\a"
-}
-
-# 仅在 Alacritty 等兼容终端中启用钩子
-if [[ "$TERM" == (alacritty*|xterm*|rxvt*) ]]; then
-    add-zsh-hook precmd _xterm_title_precmd
-    add-zsh-hook preexec _xterm_title_preexec
-fi
-#-------------------------------------------------------------

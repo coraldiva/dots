@@ -31,10 +31,11 @@ hl.config({
     gaps_out        = 2,
     gaps_workspaces = 50,
 
-    border_size     = 0,
+    -- border          = 2,
+    border_size     = 2,
 
     col             = {
-      active_border   = { colors = { "#7E9CD8", }, angle = 45 },
+      active_border   = { colors = { "#04a5e5", }, angle = 45 },
       inactive_border = "rgba(595959aa)",
     },
 
@@ -59,7 +60,7 @@ hl.config({
       color = 0xee1a1a1a,
     },
     dim_inactive = true,
-    dim_strength = 0.15,
+    dim_strength = 0.05,
 
     blur = {
       size           = 14,
@@ -160,10 +161,10 @@ end
 
 -- Launching things: terminal, browser, file manager, menu, the shell's own
 -- panels and screenshot.
-hl.bind("SUPER + T", hl.dsp.exec_cmd("alacritty"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("ghostty"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"))
-hl.bind("SUPER + alt + B", hl.dsp.exec_cmd("flatpak run org.ladybird.Ladybird"))
+hl.bind("SUPER + alt + B", hl.dsp.exec_cmd("ladybird"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd("thunar"))
 hl.bind("CTRL + SHIFT + SPACE", hl.dsp.exec_cmd("pkill fcitx5 || fcitx5"))
 
